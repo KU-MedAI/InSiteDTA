@@ -4,6 +4,17 @@
 
 A complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
 
+<p align="center">
+<a href="#Installation">Installation</a>
+ · 
+<a href="#Quick-Start-Example">Quick Start</a>
+ · 
+<a href="#Training-With-Your-Own-Data">Training with your own data</a>
+ · 
+<a href="#Reproduce-Paper-Results">Reproduce paper</a>
+</p>
+
+
 **Key Features:**
 
 - Complex-free design: no molecular docking required
@@ -132,7 +143,7 @@ The saved teacher is then evaluated on the test split with six-view affinity
 averaging; test metrics are added to the same JSON. The best epoch is selected
 by student validation PCC, falling back to validation loss when PCC is undefined.
 
-## Evaluate CoreSet Checkpoints
+## Reproduce Paper Results
 
 Run evaluation across the benchmark scenarios (`--scenario`: `crystal`, `redocked`, `p2rank`, `alphafold`):
 
@@ -168,7 +179,6 @@ The AlphaFold CLI evaluates all 285 paired inputs. The paper comparison excludes
 `4agn`, `4agq`, and `5aba` because P2Rank failed to detect pockets on their predicted
 structures, leaving 282 complexes. InSiteDTA does not require these pockets; the
 exclusion ensures a common evaluation set with pocket-dependent baselines.
-
 
 
 ## Output
