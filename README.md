@@ -1,19 +1,10 @@
-<img width="1408" height="362" alt="InSiteDTA_logo" src="https://github.com/user-attachments/assets/4fe00f45-e2e1-49cf-b08f-42cfd1370883" />
+![InSiteDTA_logo](https://github.com/user-attachments/assets/4fe00f45-e2e1-49cf-b08f-42cfd1370883)
+
+[Architecture](#Architecture)  ·  [Installation](#Installation)  ·  [Quick Start](#Quick-Start-Example)  ·  [Training with your own data](#Training-With-Your-Own-Data)  ·  [Reproduce paper](#Reproduce-Paper-Results)
 
 <p align="center">
-<a href="#Overview">Overview</a>
- · 
-<a href="#Installation">Installation</a>
- · 
-<a href="#Quick-Start-Example">Quick Start</a>
- · 
-<a href="#Training-With-Your-Own-Data">Training with your own data</a>
- · 
-<a href="#Reproduce-Paper-Results">Reproduce paper</a>
+  <b><a href="https://doi.org/10.1186/s13321-026-01335-x">Journal of Cheminformatics (2026)</a></b>
 </p>
-
-## Overview
-<img width="1358" height="491" alt="InSiteDTA_Github_overview" src="https://github.com/user-attachments/assets/ca3ab99e-8c82-43d9-b21c-a7d702cd504e" />
 
 **InSiteDTA** is a complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
 
@@ -22,6 +13,14 @@
 - Complex-free design: no molecular docking required
 - Internal binding site detection: no explicit binding site input required
 - Robust performance on imperfect structural inputs
+
+---
+
+## Architecture
+
+![InSiteDTA_Github_overview](https://github.com/user-attachments/assets/ca3ab99e-8c82-43d9-b21c-a7d702cd504e)
+
+---
 
 ## Installation
 
@@ -52,6 +51,8 @@ GPU runs require an NVIDIA driver compatible with CUDA 11.8.
 
 Run the examples from the repository root.
 
+---
+
 ## Quick Start Example
 
 ```bash
@@ -65,10 +66,9 @@ On the tested GPU setup, this example predicted a binding affinity of **4.1745 p
 
 > Optional: `--save_bs_pdb <path>` exports the predicted binding-site residues as a PDB (`--save_voxel_pdb <path>` for the raw voxel grid; `--bs_threshold` tunes the probability cutoff).
 
+---
 
 ## Training With Your Own Data
-
-
 
 ### Step 1: Prepare Data Structure
 
@@ -97,8 +97,6 @@ For training, prepare affinity index JSON (`affinity.json`) with pK labels:
 ```
 
 > **Note:** Affinity labels are loaded from `--index_file` (default: `src/data/index/affinity_index_pdbbind2020.json`). For affinity training, include an entry for every sample.
-
-
 
 ### Step 2: Preprocess
 
@@ -149,6 +147,8 @@ The saved teacher is then evaluated on the test split with six-view affinity
 averaging; test metrics are added to the same JSON. The best epoch is selected
 by student validation PCC, falling back to validation loss when PCC is undefined.
 
+---
+
 ## Reproduce Paper Results
 
 Run evaluation across the benchmark scenarios (`--scenario`: `crystal`, `redocked`, `p2rank`, `alphafold`):
@@ -188,6 +188,7 @@ The AlphaFold CLI evaluates all 285 paired inputs. The paper comparison excludes
 structures, leaving 282 complexes. InSiteDTA does not require these pockets; the
 exclusion ensures a common evaluation set with pocket-dependent baselines.
 
+---
 
 ## Output
 
@@ -205,7 +206,7 @@ exclusion ensures a common evaluation set with pocket-dependent baselines.
 
 - Aggregated metrics across the provided checkpoints (mean ± std): PCC, RMSE, MAE, DCC, DCC_SR, DVO
 
-
+---
 
 ## Data
 
@@ -229,8 +230,6 @@ exclusion ensures a common evaluation set with pocket-dependent baselines.
 using AlphaFold-Multimer
 ([Evans et al., 2022](https://doi.org/10.1101/2021.10.04.463034))
 (imperfect-structure benchmark)
-
-
 
 ## Citation
 
