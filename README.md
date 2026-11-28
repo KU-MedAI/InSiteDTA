@@ -1,11 +1,19 @@
 ![InSiteDTA_logo](https://github.com/user-attachments/assets/4fe00f45-e2e1-49cf-b08f-42cfd1370883)
 
 <p align="center">
-[Architecture](#Architecture)  ·  [Installation](#Installation)  ·  [Quick Start](#Quick-Start-Example)  ·  [Training with your own data](#Training-With-Your-Own-Data)  ·  [Reproduce paper](#Reproduce-Paper-Results)
+    <a href="#Architecture">Architecture</a>
+     · 
+    <a href="#Installation">Installation</a>
+     · 
+    <a href="#Quick-Start-Example">Quick Start</a>
+     · 
+    <a href="#Training-With-Your-Own-Data">Training with your own data</a>
+     · 
+    <a href="#Reproduce-Paper-Results">Reproduce paper</a>
 </p>
 
 <p align="center">
-  <b><a href="https://doi.org/10.1186/s13321-026-01335-x">🔗 Journal of Cheminformatics (2026)</a></b>
+    <b><a href="https://doi.org/10.1186/s13321-026-01335-x">🔗 Journal of Cheminformatics (2026)</a></b>
 </p>
 
 **InSiteDTA** is a complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
