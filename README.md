@@ -1,3 +1,5 @@
+<img width="1408" height="362" alt="InSiteDTA_logo" src="https://github.com/user-attachments/assets/4fe00f45-e2e1-49cf-b08f-42cfd1370883" />
+
 <p align="center">
 <a href="#Overview">Overview</a>
  · 
@@ -11,7 +13,7 @@
 </p>
 
 ## Overview
-![fig_overview](https://github.com/user-attachments/assets/2cf3e034-78f4-4b77-b86b-02bf7b33f9fe)
+<img width="1358" height="491" alt="InSiteDTA_Github_overview" src="https://github.com/user-attachments/assets/ca3ab99e-8c82-43d9-b21c-a7d702cd504e" />
 
 **InSiteDTA** is a complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
 
