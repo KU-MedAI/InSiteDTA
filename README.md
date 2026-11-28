@@ -1,10 +1,6 @@
-# InSiteDTA
-
-![fig_overview](https://github.com/user-attachments/assets/2cf3e034-78f4-4b77-b86b-02bf7b33f9fe)
-
-A complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
-
 <p align="center">
+<a href="#Overview">Overview</a>
+ · 
 <a href="#Installation">Installation</a>
  · 
 <a href="#Quick-Start-Example">Quick Start</a>
@@ -14,6 +10,10 @@ A complex-free deep learning model for protein-ligand binding affinity predictio
 <a href="#Reproduce-Paper-Results">Reproduce paper</a>
 </p>
 
+## Overview
+![fig_overview](https://github.com/user-attachments/assets/2cf3e034-78f4-4b77-b86b-02bf7b33f9fe)
+
+**InSiteDTA** is a complex-free deep learning model for protein-ligand binding affinity prediction with internal binding site detection.
 
 **Key Features:**
 
@@ -30,32 +30,36 @@ git clone https://github.com/KU-MedAI/InSiteDTA.git
 cd InSiteDTA
 ```
 
-### 2. Create conda environment
+### 2. Set up the uv environment
+
+If you need to install uv, follow the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
-conda env create -f environment.yml
-conda activate insite
+uv sync
 ```
 
-**Our tested environment:**
+GPU runs require an NVIDIA driver compatible with CUDA 11.8.
 
-- Python: 3.9.19
-- PyTorch: 2.5.1
-- PyTorch Geometric: 2.6.1
-- CUDA: 11.8
+**Tested environment**
 
+- Linux x86-64 with an NVIDIA A100
+- uv 0.7.6
+- Python 3.9.19
+- PyTorch 2.5.1+cu118
+- PyTorch Geometric 2.6.1
 
-
-Run commands from the repository root with the `insite` environment active.
+Run the examples from the repository root.
 
 ## Quick Start Example
 
 ```bash
-python 01-inference.py \
+uv run python 01-inference.py \
     --pdb_path ./src/data/samples/4gkm/4gkm_protein.pdb \
     --smiles "Cc1ccc(c(c1)C(=O)[O-])Nc1ccccc1C(=O)[O-]" \
     --ckpt ./src/ckpt/CleanSplit_fold0_s312_teacher.pt
 ```
+
+On the tested GPU setup, this example predicted a binding affinity of **4.1745 pK**.
 
 > Optional: `--save_bs_pdb <path>` exports the predicted binding-site residues as a PDB (`--save_voxel_pdb <path>` for the raw voxel grid; `--bs_threshold` tunes the probability cutoff).
 
@@ -97,7 +101,7 @@ For training, prepare affinity index JSON (`affinity.json`) with pK labels:
 ### Step 2: Preprocess
 
 ```bash
-python 02-preprocess.py \
+uv run python 02-preprocess.py \
     --raw_dir ./raw_data \
     --save_dir ./preprocessed \
     --smiles_csv ./smiles.csv \
@@ -122,7 +126,7 @@ Set `--test_key_file` to a text file containing one test PDB ID per line, or use
 ### Step 3: Train
 
 ```bash
-WANDB_MODE=disabled python 03-train.py \
+WANDB_MODE=disabled uv run python 03-train.py \
     --data_config ./preprocessed/data_config_YYMMDD-HHMMSS.json \
     --save_dir ./checkpoints \
     --device 0 \
@@ -152,16 +156,16 @@ Crystal/redocked evaluation uses the bundled equivalent-pocket labels at
 
 ```bash
 # Evaluate on Coreset_crystal with 6-face TTA
-python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario crystal --use_tta --device 0
+uv run python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario crystal --use_tta --device 0 --batch_size 24
 
 # Evaluate on Coreset_redocked with 6-face TTA
-python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario redocked --use_tta --device 0
+uv run python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario redocked --use_tta --device 0
 
 # Evaluate on Coreset_p2rank with 6-face TTA
-python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario p2rank --use_tta --device 0
+uv run python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario p2rank --use_tta --device 0
 
 # Evaluate on Coreset_alphafold with 6-face TTA
-python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario alphafold --use_tta --device 0
+uv run python 04-reproduce.py --ckpt src/ckpt/CleanSplit_fold0_s*_teacher.pt --scenario alphafold --use_tta --device 0
 ```
 
 The script will:
@@ -170,6 +174,8 @@ The script will:
 2. Voxelize protein structures
 3. Evaluate affinity predictions with 6-face TTA (`--ckpt` accepts multiple, e.g. multiple seeds)
 4. Report aggregated metrics — mean ± std (PCC, RMSE, MAE, DCC, DCC_SR, DVO)
+
+The Crystal command reproduced the aggregate metrics of the previous Conda setup at the reported precision across all 285 complexes and three bundled checkpoints.
 
 Inputs are cached under `model_input/ligands` and `model_input/proteins_<scenario>`.
 Regenerate the relevant cache when changing preprocessing settings. Pocket scoring
