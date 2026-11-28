@@ -24,13 +24,9 @@
 - Internal binding site detection: no explicit binding site input required
 - Robust performance on imperfect structural inputs
 
----
-
 ## Architecture
 
 ![InSiteDTA_Github_overview](https://github.com/user-attachments/assets/ca3ab99e-8c82-43d9-b21c-a7d702cd504e)
-
----
 
 ## Installation
 
@@ -61,7 +57,6 @@ GPU runs require an NVIDIA driver compatible with CUDA 11.8.
 
 Run the examples from the repository root.
 
----
 
 ## Quick Start Example
 
@@ -76,7 +71,6 @@ On the tested GPU setup, this example predicted a binding affinity of **4.1745 p
 
 > Optional: `--save_bs_pdb <path>` exports the predicted binding-site residues as a PDB (`--save_voxel_pdb <path>` for the raw voxel grid; `--bs_threshold` tunes the probability cutoff).
 
----
 
 ## Training With Your Own Data
 
@@ -157,7 +151,6 @@ The saved teacher is then evaluated on the test split with six-view affinity
 averaging; test metrics are added to the same JSON. The best epoch is selected
 by student validation PCC, falling back to validation loss when PCC is undefined.
 
----
 
 ## Reproduce Paper Results
 
@@ -198,7 +191,6 @@ The AlphaFold CLI evaluates all 285 paired inputs. The paper comparison excludes
 structures, leaving 282 complexes. InSiteDTA does not require these pockets; the
 exclusion ensures a common evaluation set with pocket-dependent baselines.
 
----
 
 ## Output
 
@@ -216,7 +208,6 @@ exclusion ensures a common evaluation set with pocket-dependent baselines.
 
 - Aggregated metrics across the provided checkpoints (mean ± std): PCC, RMSE, MAE, DCC, DCC_SR, DVO
 
----
 
 ## Data
 
